@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T06:44:30Z",
+  "title": "Design System: Stay Atlas",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Soft Paper"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Garden Ink"
+      },
+      "muted": {
+        "role": "secondary",
+        "displayName": "Sage Gray"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Leaf Line"
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest Green"
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Deep Forest"
+      },
+      "forest-soft": {
+        "role": "secondary",
+        "displayName": "Soft Sage"
+      },
+      "brass": {
+        "role": "tertiary",
+        "displayName": "Rating Brass"
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Available Green"
+      },
+      "unavailable": {
+        "role": "tertiary",
+        "displayName": "Unavailable Red"
+      },
+      "error-surface": {
+        "role": "neutral",
+        "displayName": "Error Blush"
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-instrument",
+        "value": "0 7px 23px rgba(43, 63, 48, 0.07)",
+        "purpose": "Separates the white search instrument from the soft-paper canvas."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-feedback",
+        "value": "160ms ease",
+        "purpose": "Brief color and position response on the primary search action."
+      },
+      {
+        "name": "photo-reveal",
+        "value": "240ms ease",
+        "purpose": "Subtle hover zoom that confirms the result row under the pointer."
+      },
+      {
+        "name": "loading-pulse",
+        "value": "1.1s ease-in-out",
+        "purpose": "Signals an in-progress provider search."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "980px"
+      },
+      {
+        "name": "phone",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Search action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action for submitting destination and stay criteria.",
+      "html": "<button class=\"ds-search-button\">Search stays</button>",
+      "css": ".ds-search-button { border: 0; border-radius: 9px; background: #466b52; color: #fff; padding: 14px 18px; font: 700 13px Manrope, sans-serif; cursor: pointer; }"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "description": "Destination or stay-date field inside the white search panel.",
+      "html": "<label class=\"ds-search-field\"><span>Destination</span><input value=\"Kyoto\" /></label>",
+      "css": ".ds-search-field { display: grid; gap: 5px; padding: 8px 14px; color: #26342d; font: 600 14px Manrope, sans-serif; } .ds-search-field span { color: #66736a; font-size: 10px; font-weight: 700; text-transform: uppercase; }"
+    },
+    {
+      "name": "Hotel result",
+      "kind": "custom",
+      "description": "Open hotel row with illustrative photography at left and its cheapest supplier total at right.",
+      "html": "<article class=\"ds-hotel-result\"><img alt=\"\" /><strong>Lantern House</strong><span>Supplier B · Lowest total</span><b>¥48,000</b></article>",
+      "css": ".ds-hotel-result { display: grid; grid-template-columns: 184px minmax(0, 1fr) 240px; gap: 23px; border-top: 1px solid #e4e9e3; padding: 16px 0; color: #26342d; }"
+    },
+    {
+      "name": "Illustrative hotel image",
+      "kind": "image",
+      "description": "Unsplash room photo marked illustrative and not matched to the mock hotel listing.",
+      "html": "<figure class=\"ds-hotel-photo\"><img alt=\"\" /><figcaption>Illustrative image</figcaption></figure>",
+      "css": ".ds-hotel-photo { aspect-ratio: 1.48; overflow: hidden; border-radius: 9px; background: #e8ede7; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bright Field Guide",
+    "overview": "Stay Atlas reads like a concise travel journal: warm white paper, restrained forest-green controls, editorial serif headings, and illustrative room photography. Search results put property identity first, then show one price: the cheapest supplier total for the complete stay. The supplier behind that total stays visible. Photos do not correspond to the synthetic hotel names.",
+    "keyCharacteristics": [
+      "White and soft-paper surfaces provide the base; green marks primary actions and key states.",
+      "Manrope carries controls and metadata; Georgia adds a calm editorial voice to headings and hotel names.",
+      "Hotel rows use left-aligned photography, a readable property summary, and one right-aligned stay total."
+    ],
+    "rules": [
+      {
+        "name": "The One Total Rule",
+        "body": "Show only the cheapest provider total for the complete stay in each result row, with that supplier named.",
+        "section": "components"
+      },
+      {
+        "name": "The Illustrative Image Rule",
+        "body": "Mark sourced photos as illustrative because they are not verified images of the synthetic hotel listings.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do label all sample provider data and prices synthetic.",
+      "Do keep the supplier behind the displayed lowest total visible.",
+      "Do keep photos illustrative and preserve their source credits.",
+      "Do retain visible focus states and reduced-motion behavior."
+    ],
+    "donts": [
+      "Do not imply the synthetic listings are bookable or connected to real providers.",
+      "Do not show a second supplier price or nightly price in the result row.",
+      "Do not imply an illustrative photo belongs to its synthetic hotel name."
+    ]
+  }
+}

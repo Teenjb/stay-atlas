@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f8f5;
+  --surface: #ffffff;
+  --ink: #26342d;
+  --muted: #66736a;
+  --line: #e4e9e3;
+  --line-strong: #d9e1d9;
+  --forest: #466b52;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: #466b52;
+  scrollbar-color: #b5c3b5 #f7f8f5;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body { min-height: 100%; margin: 0; }
+
+body { background: var(--paper); }
+
+button,
+input,
+select { font: inherit; }
+
+button,
+input,
+select,
+a { -webkit-tap-highlight-color: transparent; }
+
+::selection { background: #dce9dc; color: #213728; }
+
+:focus-visible { outline-color: #537a5d; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f7f8f5; }
+::-webkit-scrollbar-thumb { border: 2px solid #f7f8f5; border-radius: 8px; background: #b5c3b5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
